@@ -38,6 +38,7 @@ requirements:
 
 tests:
   - package_contents:
+      strict: true
       bin:
         - scp
         - sftp
@@ -48,10 +49,13 @@ tests:
         - ssh-keygen
         - ssh-keyscan
       files:
-        # Without a man page formatter, configure falls back to share/man/cat*
-        - share/man/man1/ssh.1
-        - share/man/man5/ssh_config.5
-        - share/man/man8/sshd.8
+        - etc/moduli
+        - etc/ssh_config
+        - etc/sshd_config
+        - libexec/s*
+        - share/man/man1/*.1
+        - share/man/man5/*.5
+        - share/man/man8/*.8
   - script:
       - ssh -V
       - ssh-keygen -t rsa -b 4096 -f id_rsa -P do-not-pass-passwords
