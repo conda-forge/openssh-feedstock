@@ -24,6 +24,7 @@ export INSTALL=$BUILD_PREFIX/bin/install
   --with-kerberos5=$PREFIX \
   --sbindir=$PREFIX/bin \
   --with-security-key-builtin \
+  --with-mantype=doc \
   "${_xtra_configure_args[@]}"
 
 make -j$CPU_COUNT
