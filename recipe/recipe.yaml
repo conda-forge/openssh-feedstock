@@ -1,5 +1,5 @@
 context:
-  version: "10.6p2"
+  version: "10.7p2"
 
 package:
   name: openssh
@@ -7,10 +7,7 @@ package:
 
 source:
   url: https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-${{ version }}.tar.gz
-  sha256: 9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b
-  patches:
-    - if: linux
-      then: 0001-Set-strip-program-when-running-install.patch
+  sha256: 16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460
 
 build:
   number: 0
@@ -38,6 +35,7 @@ requirements:
 
 tests:
   - package_contents:
+      strict: true
       bin:
         - scp
         - sftp
@@ -47,6 +45,14 @@ tests:
         - sshd
         - ssh-keygen
         - ssh-keyscan
+      files:
+        - etc/moduli
+        - etc/ssh_config
+        - etc/sshd_config
+        - libexec/s*
+        - share/man/man1/*.1
+        - share/man/man5/*.5
+        - share/man/man8/*.8
   - script:
       - ssh -V
       - ssh-keygen -t rsa -b 4096 -f id_rsa -P do-not-pass-passwords
