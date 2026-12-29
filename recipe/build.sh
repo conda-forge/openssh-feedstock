@@ -28,5 +28,10 @@ export INSTALL=$BUILD_PREFIX/bin/install
   "${_xtra_configure_args[@]}"
 
 make -j$CPU_COUNT
+declare -a _install_args
+if [[ "$target_platform" == linux-* ]]; then
+  # GNU install -s runs "strip" from PATH, which is wrong when cross-compiling
+  _install_args+=("STRIP_OPT=-s --strip-program=$STRIP")
+fi
 # make install generate keys for the host which is not what we want
-make install-nokeys
+make install-nokeys "${_install_args[@]}"

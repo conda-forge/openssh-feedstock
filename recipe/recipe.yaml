@@ -8,9 +8,6 @@ package:
 source:
   url: https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-${{ version }}.tar.gz
   sha256: 16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460
-  patches:
-    - if: linux
-      then: 0001-Set-strip-program-when-running-install.patch
 
 build:
   number: 0
